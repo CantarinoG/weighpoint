@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weighpoint widget mockup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--page:#1a1715;--ink:#fff;--mute:#aaa098;--line:#cdac8c;--hair:#cdac8c40;--pill:#24201d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+svg{display:block}
+.sub{color:var(--mute);font-size:14px}
+
+.stage{display:flex;justify-content:center;gap:clamp(24px,6vw,88px);padding:28px 16px 48px}
+aside{width:250px;padding-top:12px}
+h1{font-size:34px;line-height:1.05;margin-bottom:12px}
+aside h2{font-size:16px;margin:26px 0 4px}
+.opts button{display:block;width:100%;min-height:44px;color:var(--mute);border-bottom:1px solid var(--hair)}
+.opts [aria-pressed=true]{color:var(--ink);border-color:var(--line)}
+.phone{position:relative;flex:none;width:min(390px,100%);height:800px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 2px #453b34,0 0 0 9px #060606,0 30px 60px #0009;background:linear-gradient(#26313d,#5a4c4c 62%,#8a6650)}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:360px}
+.bar{position:absolute;inset:14px 26px auto;display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.home{position:absolute;inset:42px 0 118px;padding:6px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:12px}
+.home>[data-w]{grid-column:span 4}
+.app{display:grid;justify-items:center;align-content:center;gap:5px;font-size:13px}
+.app i{width:52px;height:52px;border-radius:17px;background:#ffffff2e}
+.dock{position:absolute;inset:auto 14px 22px;display:grid;grid-template-columns:repeat(4,1fr)}
+#toast{position:absolute;inset:auto 24px 100px;background:#f5efe9;color:#15100c;border-radius:18px;padding:13px 18px;font-size:15px;text-align:center}
+#toast:empty{display:none}
+
+/* the widget */
+.w{background:#000000e6;border:1.5px solid #cdac8c80;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:100%;width:100%;padding:0 12px 8px}
+.head{display:flex;align-items:center;height:40px;flex:none;padding-left:6px;gap:8px}
+.head p{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act{height:40px;padding:0 8px;color:var(--line);font-size:15px;flex:none}
+.picks{display:grid;grid-template-columns:32px repeat(5,1fr) 32px;gap:5px;flex:none}
+.picks button{height:46px;text-align:center;border-radius:15px;background:var(--pill);font-size:18px}
+.picks button:hover{background:#38312c}
+.picks .arr{background:none;display:grid;place-items:center}
+.picks .last{box-shadow:inset 0 0 0 1.5px var(--line)}
+.arr path,.sw path{fill:none;stroke:var(--line);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.one{justify-content:center;padding-bottom:4px}.one .head{height:40px;margin-top:-4px}
+.now{display:flex;align-items:center;gap:12px;padding-left:6px;flex:none;height:62px}
+.now b{font-size:40px;font-weight:300;line-height:1.1;white-space:nowrap}.now b small{font-size:16px;color:var(--mute)}
+.now p{flex:1;line-height:1.3;font-size:15px}.now p .sub{display:block}
+.one .now{height:auto}
+.view{flex:1;min-height:0;display:block;width:100%;margin-top:6px}
+.view svg{width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center}
+.stats b{display:block;font-size:22px;font-weight:400;line-height:1.25}
+.stats span+span{border-left:1px solid var(--hair)}
+.low{flex:none;height:56px;border-top:1px solid var(--hair);margin-top:4px;padding-top:4px}
+.mid{align-items:center;justify-content:center;text-align:center;gap:10px}
+.btn{min-height:44px;border-radius:22px;background:var(--line);color:#15100c;font-weight:500;padding:0 22px}
+svg text{font:12px Roboto,sans-serif;fill:var(--mute)}
+.grid{stroke:#3a3430;stroke-width:1}.avg{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.day{fill:#8b827b}.end{stroke:#000;stroke-width:2}
+svg .chg{fill:var(--ink);font-size:13px}
+
+.sizes{background:#0f0d0c;padding:44px max(5vw,16px) 64px}
+.sizes>*{max-width:1120px;margin-inline:auto}
+.sizes h2{font-size:28px;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:40px 28px;align-items:start}
+.cards h3{font-size:18px;margin-top:14px}
+.cards p.d{color:var(--mute);font-size:15px;max-width:44ch}
+.box{max-width:362px}.r1{height:95px}.r2{height:202px}.r3{height:308px}
+@media(max-width:680px){.stage{flex-direction:column;align-items:center}aside{width:min(390px,100%)}}
+</style>
+</head>
+<body>
+<main class="stage">
+<aside>
+<h1>Weighpoint widget</h1>
+<p class="sub">Tap a weight to save it. The arrows show lighter or heavier ones. Tap the graph to see the stats. The weights are samples.</p>
+<h2>Moment</h2>
+<div class="opts" id="when"></div>
+<h2>Widget size</h2>
+<div class="opts" id="size"></div>
+</aside>
+<div class="phone">
+<svg class="hills" viewBox="0 0 390 360" preserveAspectRatio="none"><path d="M0 120C80 40 150 60 220 120S340 150 390 90V360H0Z" fill="#54484b"/><path d="M0 210C90 140 170 230 250 190S350 170 390 200V360H0Z" fill="#3b3437"/><path d="M0 290C110 240 220 310 390 260V360H0Z" fill="#262225"/></svg>
+<div class="bar"><span>7:04</span><span>86%</span></div>
+<section class="home" id="home"></section>
+<div class="dock"><div class="app"><i></i></div><div class="app"><i></i></div><div class="app"><i></i></div><div class="app"><i></i></div></div>
+<div id="toast" role="status"></div>
+</div>
+</main>
+<section class="sizes">
+<h2>One widget, three sizes</h2>
+<div class="cards">
+<div><div class="box r1" data-w="a" data-r="1"></div><h3>One row</h3><p class="d">Only the weigh-in. The outlined weight is your last one.</p>
+<div class="box r1" data-w="b" data-r="1" style="margin-top:32px"></div><h3>One row, once weighed</h3><p class="d">Your weight and how it compares. Change brings the weights back.</p></div>
+<div><div class="box r2" data-w="c" data-r="2"></div><h3>Two rows</h3><p class="d">The weigh-in and your last weeks: a line for each Monday, how much you changed each week, and the colour of your calories.</p>
+<div class="box r2" data-w="d" data-r="2" style="margin-top:32px"></div><h3>Two rows, showing stats</h3><p class="d">Tap the graph to get here, and tap again to go back. The widget keeps the view you chose.</p></div>
+<div><div class="box r3" data-w="e" data-r="3"></div><h3>Three rows</h3><p class="d">Graph and stats together, with the dates and the calories you were eating.</p></div>
+</div>
+</section>
+<script>
+{
+/* same sample weights as index.html: day 0 is Monday 3 August, T is today */
+const T=143,GOAL=78,$=i=>document.getElementById(i);
+const fmtD=i=>new Date(Date.UTC(2026,7,3+i)).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
+const rnd=i=>{const x=Math.sin(i*12.9898+4.1)*43758.5453;return x-Math.floor(x)};
+const ATE=[[0,2300],[35,2100],[77,1900],[112,2200]],COL={2300:'#8a4a17',2100:'#c98f4f',1900:'#f8e7cf',2200:'#aa6829'},kcal=i=>ATE.filter(c=>c[0]<=i).pop()[1];
+const W={};{let kg=88.5;for(let i=0;i<T;i++){kg+=(kcal(i)-2500)/7700;if(i<2||i==T-1||rnd(i+500)>.09)W[i]=Math.round((kg+.22*Math.sin(i*.9)+1.5*Math.exp(-(((i-99)/5)**2))+(rnd(i)-.5)*.8)*10)/10}}
+const sign=v=>{const t=Math.abs(v).toFixed(1);return +t?(v<0?'−':'+')+t:t};
+const LAST=W[T-1],fresh=(o={})=>({today:null,mid:LAST,edit:false,stats:false,none:false,...o});
+const S={home:fresh(),a:fresh(),b:fresh({today:81.2}),c:fresh(),d:fresh({today:81.2,stats:true}),e:fresh()};
+let rows=2,when=0,timer;
+const at=(s,i)=>i==T?s.today:W[i];
+const avg=(s,i)=>{let t=0,n=0;for(let k=Math.max(0,i-6);k<=i;k++){const v=at(s,k);if(v!=null){t+=v;n++}}return t/n};
+const end=s=>s.today==null?T-1:T;
+
+function graph(s,big){
+ const b=end(s),a=b-45,WD=334,H=big?96:72,x=i=>8+(i-a)/(b-a)*(WD-16),ds=[],av=[];
+ for(let i=a;i<=b;i++){if(at(s,i)!=null)ds.push([i,at(s,i)]);av.push([i,avg(s,i)])}
+ const vs=[...ds,...av].map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs),y=v=>7+(hi-v)/(hi-lo)*(H-14),X=i=>Math.max(8,Math.min(WD-8,x(i-.5)));
+ const mon=[];for(let m=Math.floor(a/7)*7;m<=b;m+=7)mon.push(m);
+ const bot=H+(big?22:0),full=bot+(big?38:19);
+ return `<svg viewBox="0 0 ${WD} ${full}" aria-hidden="true">${mon.filter(m=>m>a).map(m=>`<line class="grid" x1="${X(m)}" x2="${X(m)}" y1="0" y2="${bot+20}"/>`).join('')}
+ ${ds.map(([i,v])=>`<circle class="day" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.8"/>`).join('')}
+ ${ATE.map(([f,k],n)=>{const to=ATE[n+1]?.[0]??T+1,q=av.filter(([i])=>i>=f-1&&i<to);if(q.length<2)return '';const l=X(Math.max(a,f))+1,r=X(Math.min(b+1,to))-1;
+  return `<path class="avg" stroke="${COL[k]}" d="${q.map(([i,v],j)=>(j?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}"/>${big?`<rect x="${l}" y="${H+3}" width="${r-l}" height="17" rx="4" fill="${COL[k]}"/><text x="${l+7}" y="${H+15.8}" style="fill:#15100c;font-weight:500">${k.toLocaleString('en-US')}${r-l>90?' kcal':''}</text>`:''}`}).join('')}
+ <circle class="end" cx="${x(b)}" cy="${y(avg(s,b))}" r="5.5" fill="${COL[kcal(b)]}"/>
+ ${mon.map(m=>{const l=X(m),r=X(m+7);return r-l>34?`<text class="chg" x="${(l+r)/2}" y="${bot+14}" text-anchor="middle">${sign(avg(s,Math.min(m+6,b))-avg(s,m-1))}</text>`:''}).join('')}
+ ${big?mon.filter(m=>X(m)>20&&X(m)<WD-20).map(m=>`<text x="${X(m)}" y="${bot+34}" text-anchor="middle">${fmtD(m)}</text>`).join(''):''}</svg>`}
+const facts=s=>{const b=end(s),n=avg(s,b);return [['This week',sign(n-avg(s,T-T%7-1))],['30 days',sign(n-avg(s,b-30))],['To goal',Math.max(0,n-GOAL).toFixed(1)]]};
+const stats=s=>facts(s).map(([l,v])=>`<span><b>${v} <small class="sub">kg</small></b><span class="sub">${l}</span></span>`).join('');
+const arrow=(d,l,p)=>`<button class="arr" data-move="${d}" aria-label="${l} weights"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`;
+const pick=s=>{const mark=s.today??LAST;return `<div class="head"><p>${s.today==null?'Weight today':'Change today'}</p><button class="act" data-type>Type it</button></div>
+ <div class="picks">${arrow(-.5,'Lighter','M15 5L8 12L15 19')}${[-2,-1,0,1,2].map(k=>(s.mid+k/10).toFixed(1)).map(v=>`<button data-kg="${v}" class="${v==mark.toFixed(1)?'last':''}" aria-label="Save ${v} kg${v==mark.toFixed(1)?', your last weight':''}">${v}</button>`).join('')}${arrow(.5,'Heavier','M9 5L16 12L9 19')}</div>`};
+const done=s=>{const d=s.today-LAST;return `<div class="now"><b>${s.today.toFixed(1)} <small>kg</small></b><p>${Math.abs(d)<.05?'No change':sign(d)+' kg'}<span class="sub">since yesterday</span></p><button class="act" data-edit>Change</button></div>`};
+function widget(s,r){
+ if(s.none)return `<div class="w mid"><p>${r>1?'Your graph starts with your first weigh-in.':''}</p><button class="btn" data-type>Add your first weight</button></div>`;
+ const top=s.today==null||s.edit?pick(s):done(s);
+ if(r==1)return `<div class="w one">${top}</div>`;
+ const g=(b)=>`<button class="view" data-flip aria-label="Your last weeks. ${b?'Opens Progress':'Show stats'}">${graph(s,b)}</button>`;
+ if(r==3)return `<div class="w">${top}${g(true)}<div class="stats low">${stats(s)}</div></div>`;
+ return `<div class="w">${top}${s.stats?`<button class="view stats" data-flip aria-label="Show the graph. ${facts(s).map(f=>f.join(' ')).join(', ')} kg">${stats(s)}</button>`:g(false)}</div>`}
+const MOMENTS=[['Before weighing',{}],['Already weighed',{today:81.2}],['First day',{none:true}]];
+const paint=()=>{for(const e of document.querySelectorAll('[data-w]'))e.innerHTML=widget(S[e.dataset.w],+e.dataset.r)};
+function draw(){
+ $('when').innerHTML=MOMENTS.map((m,i)=>`<button data-when="${i}" aria-pressed="${i==when}">${m[0]}</button>`).join('');
+ $('size').innerHTML=['One row','Two rows','Three rows'].map((n,i)=>`<button data-size="${i+1}" aria-pressed="${i+1==rows}">${n}</button>`).join('');
+ $('home').innerHTML=`<div data-w="home" data-r="${rows}" style="grid-row:span ${rows}"></div>`+['Photos','Maps','Notes','Clock','Camera','Phone','Books','Radio'].map(n=>`<div class="app"><i></i>${n}</div>`).join('');
+ paint()}
+function say(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2200)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,box=b.closest('[data-w]'),s=box&&S[box.dataset.w];
+ const again=q=>{paint();box.querySelector(q)?.focus({preventScroll:true})};
+ if(d.when){when=+d.when;S.home=fresh(MOMENTS[when][1]);draw();document.querySelector(`[data-when="${when}"]`).focus()}
+ else if(d.size){rows=+d.size;draw();document.querySelector(`[data-size="${rows}"]`).focus()}
+ else if(d.kg){s.today=+d.kg;s.edit=false;again('[data-edit]')}
+ else if(d.move){s.mid=Math.round((s.mid+ +d.move)*10)/10;again(`[data-move="${d.move}"]`)}
+ else if('edit' in d){s.edit=true;s.mid=s.today;again('.last')}
+ else if('type' in d)say('Opens the app to type your weight');
+ else if('flip' in d){if(box.dataset.r==3)return say('Opens Progress in the app');s.stats=!s.stats;again('[data-flip]')}});
+draw();
+}
+</script>
+</body>
+</html>
