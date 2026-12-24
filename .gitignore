@@ -1,6 +1,8 @@
 .gradle/
-.kotlin/
 build/
+.kotlin/
+*.iml
+.idea/
 local.properties
 *.apk
 *.aab
@@ -8,7 +10,5 @@ local.properties
 *.keystore
 .env
 .env.*
-!.env.example
-.idea/
-*.iml
 .DS_Store
+!.env.example
