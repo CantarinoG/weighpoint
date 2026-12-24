@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "weighpoint"
 include(":core")
+include(":app")
